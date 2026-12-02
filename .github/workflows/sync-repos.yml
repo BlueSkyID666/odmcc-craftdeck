@@ -1,0 +1,78 @@
+name: Weekly Repo Health & Star Sync
+
+on:
+  schedule:
+    # Runs every Monday at 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check repo health, fix redirects & refresh stars
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github.mjs --write --report=health-report.md
+
+      - name: Verify dataset tests & build after sync
+        run: npm run test && npm run build
+
+      - name: Open Pull Request if stars or moved URLs changed
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet src/data/tools/; then
+            echo "No dataset changes to open a PR for."
+            exit 0
+          fi
+          BRANCH="chore/weekly-repo-sync"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/tools/
+          git commit -m "chore(data): refresh GitHub stars and canonical repo URLs"
+          git push --force origin "$BRANCH"
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -q '^0$'; then
+            gh pr create \
+              --title "chore(data): weekly GitHub star & URL sync" \
+              --body-file health-report.md \
+              --base main \
+              --head "$BRANCH"
+          else
+            gh pr edit "$BRANCH" --body-file health-report.md
+          fi
+
+      - name: Report broken or archived repos via GitHub Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if grep -qE "## (Broken / Removed|Archived) Repositories" health-report.md; then
+            EXISTING=$(gh issue list --label "link-health" --state open --json number --jq '.[0].number // empty')
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body-file health-report.md
+            else
+              gh label create "link-health" --color "d93f0b" --description "Automated broken/archived repo alert" --force || true
+              gh issue create \
+                --title "Link Health Alert: Broken or Archived Repositories Detected" \
+                --label "link-health" \
+                --body-file health-report.md
+            fi
+          else
+            echo "All repositories are healthy and active."
+          fi

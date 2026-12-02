@@ -1,0 +1,77 @@
+name: Submit an Open-Source Repo or Skill
+description: Suggest a free, open-source GitHub repo or Agent Skill for CraftDeck.
+title: "[Repo]: "
+labels: ["repo-submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Project / Skill Name
+      placeholder: e.g. Ollama, Penpot, Superpowers
+    validations:
+      required: true
+
+  - type: input
+    id: github
+    attributes:
+      label: GitHub Repository URL (Required)
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Homepage / Docs URL (Optional)
+      placeholder: https://...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - AI & Agents (ai)
+        - Web Development (web)
+        - Graphic Design (graphic-design)
+        - Video Editing (video-editing)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Resource Type
+      options:
+        - Agent Skill / MCP (skill)
+        - App / Tool (app)
+        - Library / CLI (library)
+        - Workflow / List (workflow)
+        - Icons & Assets (assets)
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: Open-Source License
+      placeholder: e.g. MIT, Apache-2.0, GPL-3.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: description_en
+    attributes:
+      label: Short Description (English)
+      placeholder: One or two concise sentences describing what makes this open-source project great.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description_tr
+    attributes:
+      label: Kısa Açıklama (Türkçe - Opsiyonel)
+      placeholder: Projenin ne yaptığını anlatan kısa Türkçe açıklama.
+    validations:
+      required: false
