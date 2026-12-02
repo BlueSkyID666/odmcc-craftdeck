@@ -13,7 +13,7 @@ A strictly **100% Free & Open Source**, bilingual (**TR / EN**) directory of hig
 - **Agent Skills & MCP First-Class Support:** Filter across all categories with one click to browse top Agent Skills and MCP servers (`morluto/rea`, `obra/superpowers`, `anthropics/skills`, `addyosmani/agent-skills`, `vercel-labs/agent-skills`, `remotion-dev/skills`, `ChromeDevTools/chrome-devtools-mcp`, etc.).
 - **Instant Search (`⌘K` / `/`):** Search across repo names, GitHub slugs, licenses, tags, and both TR & EN descriptions.
 - **Sort by GitHub Stars:** Defaults to highest-starred repos first, with toggles for Featured and A–Z.
-- **Bilingual (TR / EN) & Dark/Light Mode:** Instant switching with URL state sync (`?category=ai&type=skill&lang=en`) and local bookmarks.
+- **Bilingual (EN / TR) & Dark/Light Mode:** Instant switching with shareable URL state sync (`?category=ai&type=skill&lang=tr`).
 
 ## Local Development
 

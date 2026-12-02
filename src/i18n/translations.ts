@@ -8,7 +8,6 @@ export interface Translations {
   searchClear: string;
   allCategories: string;
   allSubcategories: string;
-  savedOnly: string;
   allKinds: string;
   sortStars: string;
   sortFeatured: string;
@@ -16,16 +15,12 @@ export interface Translations {
   resultsCount: (shown: number, total: number) => string;
   openRepo: string;
   openSite: string;
-  saveBookmark: string;
-  removeBookmark: string;
   submitTool: string;
   githubLabel: string;
   switchToLight: string;
   switchToDark: string;
   emptyTitle: string;
-  emptySavedTitle: string;
   emptyDescription: string;
-  emptySavedDescription: string;
   resetFilters: string;
   kinds: Record<ResourceKind, string>;
   footerTagline: string;
@@ -49,7 +44,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     searchClear: 'Aramayı temizle',
     allCategories: 'Tümü',
     allSubcategories: 'Tümü',
-    savedOnly: 'Kaydedilenler',
     allKinds: 'Tüm Türler',
     sortStars: 'En Çok Yıldız',
     sortFeatured: 'Öne Çıkanlar',
@@ -58,18 +52,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       shown === total ? `${total} açık kaynak proje` : `${total} projeden ${shown} sonuç`,
     openRepo: 'GitHub',
     openSite: 'Site',
-    saveBookmark: 'Kaydet',
-    removeBookmark: 'Kayıttan çıkar',
     submitTool: 'Repo Öner',
     githubLabel: 'GitHub',
     switchToLight: 'Açık temaya geç',
     switchToDark: 'Koyu temaya geç',
     emptyTitle: 'Eşleşen açık kaynak proje bulunamadı',
-    emptySavedTitle: 'Henüz kaydettiğiniz bir proje yok',
     emptyDescription:
       'Arama kelimesini değiştirmeyi veya aktif kategori ve tür filtrelerini sıfırlamayı deneyin.',
-    emptySavedDescription:
-      'Beğendiğiniz repo ve skilleri daha sonra hızlıca açmak için yer imi simgesine tıklayın.',
     resetFilters: 'Filtreleri sıfırla',
     kinds: {
       skill: 'Agent Skill / MCP',
@@ -98,7 +87,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     searchClear: 'Clear search',
     allCategories: 'All',
     allSubcategories: 'All',
-    savedOnly: 'Saved',
     allKinds: 'All Types',
     sortStars: 'Most Stars',
     sortFeatured: 'Featured',
@@ -107,18 +95,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       shown === total ? `${total} open-source projects` : `${shown} of ${total} projects`,
     openRepo: 'GitHub',
     openSite: 'Website',
-    saveBookmark: 'Bookmark',
-    removeBookmark: 'Remove bookmark',
     submitTool: 'Submit Repo',
     githubLabel: 'GitHub',
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
     emptyTitle: 'No matching open-source projects',
-    emptySavedTitle: 'No saved projects yet',
     emptyDescription:
       'Try broadening your search query or clearing active category and resource type filters.',
-    emptySavedDescription:
-      'Click the bookmark icon on any repo or skill card to build your personal open-source stack.',
     resetFilters: 'Reset filters',
     kinds: {
       skill: 'Agent Skill / MCP',

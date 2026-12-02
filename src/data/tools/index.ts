@@ -12,9 +12,6 @@ export const ALL_TOOLS: ToolItem[] = [
 ];
 
 export function formatStars(stars: number): string {
-  if (stars >= 100000) {
-    return `${Math.round(stars / 1000)}k`;
-  }
   if (stars >= 10000) {
     return `${Math.round(stars / 1000)}k`;
   }
@@ -29,8 +26,6 @@ export interface FilterCriteria {
   subcategory: string | 'all';
   kind: ResourceKind | 'all';
   query: string;
-  savedOnly: boolean;
-  bookmarks: Set<string>;
   sort: SortMode;
 }
 
@@ -38,9 +33,6 @@ export function filterTools(tools: ToolItem[], criteria: FilterCriteria): ToolIt
   const normalizedQuery = criteria.query.trim().toLocaleLowerCase('tr');
 
   const matched = tools.filter((tool) => {
-    if (criteria.savedOnly && !criteria.bookmarks.has(tool.id)) {
-      return false;
-    }
     if (criteria.category !== 'all' && tool.category !== criteria.category) {
       return false;
     }
@@ -84,6 +76,5 @@ export function filterTools(tools: ToolItem[], criteria: FilterCriteria): ToolIt
     });
   }
 
-  // Default: 'stars' (Most Starred GitHub Repos first)
   return [...matched].sort((a, b) => b.stars - a.stars);
 }

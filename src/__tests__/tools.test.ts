@@ -66,8 +66,6 @@ describe('formatStars & filterTools', () => {
     subcategory: 'all' as const,
     kind: 'all' as const,
     query: '',
-    savedOnly: false,
-    bookmarks: new Set<string>(),
     sort: 'stars' as const,
   };
 
@@ -103,16 +101,6 @@ describe('formatStars & filterTools', () => {
 
     const bySkill = filterTools(ALL_TOOLS, { ...baseCriteria, query: 'superpowers' });
     expect(bySkill.some((t) => t.id === 'superpowers')).toBe(true);
-  });
-
-  it('filters saved bookmarks only', () => {
-    const saved = filterTools(ALL_TOOLS, {
-      ...baseCriteria,
-      savedOnly: true,
-      bookmarks: new Set(['rea', 'penpot']),
-    });
-
-    expect(saved.map((t) => t.id)).toEqual(['rea', 'penpot']);
   });
 
   it('sorts alphabetically when sort is az', () => {

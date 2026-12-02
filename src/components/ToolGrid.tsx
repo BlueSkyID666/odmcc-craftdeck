@@ -1,4 +1,4 @@
-import { Bookmark, RotateCcw, SearchX } from 'lucide-react';
+import { RotateCcw, SearchX } from 'lucide-react';
 import { ToolCard } from './ToolCard';
 import type { Translations } from '../i18n/translations';
 import type { Locale, ToolItem } from '../types/tool';
@@ -7,9 +7,6 @@ interface ToolGridProps {
   tools: ToolItem[];
   locale: Locale;
   t: Translations;
-  savedOnly: boolean;
-  bookmarks: Set<string>;
-  onToggleBookmark: (id: string) => void;
   onTagClick: (tag: string) => void;
   onResetFilters: () => void;
 }
@@ -18,9 +15,6 @@ export function ToolGrid({
   tools,
   locale,
   t,
-  savedOnly,
-  bookmarks,
-  onToggleBookmark,
   onTagClick,
   onResetFilters,
 }: ToolGridProps) {
@@ -29,13 +23,13 @@ export function ToolGrid({
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-dashed border-stone-300 bg-white/70 px-6 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-stone-100 text-stone-500 dark:bg-zinc-800 dark:text-zinc-400">
-            {savedOnly ? <Bookmark className="h-5 w-5" /> : <SearchX className="h-5 w-5" />}
+            <SearchX className="h-5 w-5" />
           </div>
           <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-            {savedOnly ? t.emptySavedTitle : t.emptyTitle}
+            {t.emptyTitle}
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-stone-500 dark:text-zinc-400">
-            {savedOnly ? t.emptySavedDescription : t.emptyDescription}
+            {t.emptyDescription}
           </p>
           <button
             type="button"
@@ -62,8 +56,6 @@ export function ToolGrid({
             tool={tool}
             locale={locale}
             t={t}
-            isBookmarked={bookmarks.has(tool.id)}
-            onToggleBookmark={onToggleBookmark}
             onTagClick={onTagClick}
           />
         ))}

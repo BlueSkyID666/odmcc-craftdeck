@@ -5,7 +5,6 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ToolGrid } from './components/ToolGrid';
 import { ALL_TOOLS, filterTools } from './data/tools';
-import { useBookmarks } from './hooks/useBookmarks';
 import { useDirectoryState } from './hooks/useDirectoryState';
 import { useTheme } from './hooks/useTheme';
 import { TRANSLATIONS } from './i18n/translations';
@@ -13,7 +12,6 @@ import type { CategoryId } from './types/tool';
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const { bookmarks, bookmarkCount, toggleBookmark } = useBookmarks();
   const directory = useDirectoryState();
 
   const t = TRANSLATIONS[directory.locale];
@@ -38,8 +36,6 @@ export function App() {
       subcategory: directory.subcategory,
       kind: 'all',
       query: directory.query,
-      savedOnly: directory.savedOnly,
-      bookmarks,
       sort: directory.sort,
     });
     const counts = {
@@ -53,14 +49,7 @@ export function App() {
       counts[tool.kind] += 1;
     }
     return counts;
-  }, [
-    directory.category,
-    directory.subcategory,
-    directory.query,
-    directory.savedOnly,
-    bookmarks,
-    directory.sort,
-  ]);
+  }, [directory.category, directory.subcategory, directory.query, directory.sort]);
 
   const filteredTools = useMemo(
     () =>
@@ -69,8 +58,6 @@ export function App() {
         subcategory: directory.subcategory,
         kind: directory.kind,
         query: directory.query,
-        savedOnly: directory.savedOnly,
-        bookmarks,
         sort: directory.sort,
       }),
     [
@@ -78,8 +65,6 @@ export function App() {
       directory.subcategory,
       directory.kind,
       directory.query,
-      directory.savedOnly,
-      bookmarks,
       directory.sort,
     ],
   );
@@ -109,18 +94,15 @@ export function App() {
           category={directory.category}
           subcategory={directory.subcategory}
           kind={directory.kind}
-          savedOnly={directory.savedOnly}
           sort={directory.sort}
           categoryCounts={categoryCounts}
           kindCounts={kindCounts}
-          bookmarkCount={bookmarkCount}
           shownCount={filteredTools.length}
           totalCount={ALL_TOOLS.length}
           hasActiveFilters={directory.hasActiveFilters}
           onCategoryChange={directory.setCategory}
           onSubcategoryChange={directory.setSubcategory}
           onKindChange={directory.setKind}
-          onToggleSavedOnly={directory.toggleSavedOnly}
           onSortChange={directory.setSort}
           onResetFilters={directory.resetFilters}
         />
@@ -129,9 +111,6 @@ export function App() {
           tools={filteredTools}
           locale={directory.locale}
           t={t}
-          savedOnly={directory.savedOnly}
-          bookmarks={bookmarks}
-          onToggleBookmark={toggleBookmark}
           onTagClick={(tag) => directory.setQuery(tag)}
           onResetFilters={directory.resetFilters}
         />

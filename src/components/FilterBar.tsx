@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ArrowDownAZ,
-  Bookmark,
   Check,
   Link2,
   RotateCcw,
@@ -20,18 +19,15 @@ interface FilterBarProps {
   category: CategoryId | 'all';
   subcategory: string | 'all';
   kind: ResourceKind | 'all';
-  savedOnly: boolean;
   sort: SortMode;
   categoryCounts: Record<CategoryId | 'all', number>;
   kindCounts: Record<ResourceKind, number>;
-  bookmarkCount: number;
   shownCount: number;
   totalCount: number;
   hasActiveFilters: boolean;
   onCategoryChange: (cat: CategoryId | 'all') => void;
   onSubcategoryChange: (sub: string | 'all') => void;
   onKindChange: (kind: ResourceKind | 'all') => void;
-  onToggleSavedOnly: () => void;
   onSortChange: (sort: SortMode) => void;
   onResetFilters: () => void;
 }
@@ -42,18 +38,15 @@ export function FilterBar({
   category,
   subcategory,
   kind,
-  savedOnly,
   sort,
   categoryCounts,
   kindCounts,
-  bookmarkCount,
   shownCount,
   totalCount,
   hasActiveFilters,
   onCategoryChange,
   onSubcategoryChange,
   onKindChange,
-  onToggleSavedOnly,
   onSortChange,
   onResetFilters,
 }: FilterBarProps) {
@@ -73,88 +66,68 @@ export function FilterBar({
 
   return (
     <section aria-label="Filters" className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
-      {/* Row 1: Primary 4 Categories + Saved */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          role="tablist"
-          aria-label="Categories"
-          className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={category === 'all' && !savedOnly}
-            onClick={() => onCategoryChange('all')}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all ${
-              category === 'all' && !savedOnly
-                ? 'border-zinc-900 bg-zinc-900 text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100/70 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80'
-            }`}
-          >
-            <span>{t.allCategories}</span>
-            <span
-              className={`font-mono text-xs ${
-                category === 'all' && !savedOnly
-                  ? 'text-zinc-300 dark:text-zinc-600'
-                  : 'text-stone-400 dark:text-zinc-500'
-              }`}
-            >
-              {categoryCounts.all}
-            </span>
-          </button>
-
-          {CATEGORIES.map((cat) => {
-            const isSelected = category === cat.id && !savedOnly;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => onCategoryChange(cat.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all ${
-                  isSelected
-                    ? 'border-zinc-900 bg-zinc-900 text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                    : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100/70 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: cat.accentHex }}
-                />
-                <span>{cat.label[locale]}</span>
-                <span
-                  className={`font-mono text-xs ${
-                    isSelected
-                      ? 'text-zinc-300 dark:text-zinc-600'
-                      : 'text-stone-400 dark:text-zinc-500'
-                  }`}
-                >
-                  {categoryCounts[cat.id]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Saved / Bookmarks toggle */}
+      {/* Row 1: Primary 4 Categories */}
+      <div
+        role="tablist"
+        aria-label="Categories"
+        className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0"
+      >
         <button
           type="button"
-          onClick={onToggleSavedOnly}
-          aria-pressed={savedOnly}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all ${
-            savedOnly
-              ? 'border-amber-500/60 bg-amber-50 text-amber-800 dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-300'
+          role="tab"
+          aria-selected={category === 'all'}
+          onClick={() => onCategoryChange('all')}
+          className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all ${
+            category === 'all'
+              ? 'border-zinc-900 bg-zinc-900 text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
               : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100/70 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80'
           }`}
         >
-          <Bookmark className={`h-3.5 w-3.5 ${savedOnly ? 'fill-current' : ''}`} />
-          <span>{t.savedOnly}</span>
-          {bookmarkCount > 0 && (
-            <span className="font-mono text-xs opacity-75">{bookmarkCount}</span>
-          )}
+          <span>{t.allCategories}</span>
+          <span
+            className={`font-mono text-xs ${
+              category === 'all'
+                ? 'text-zinc-300 dark:text-zinc-600'
+                : 'text-stone-400 dark:text-zinc-500'
+            }`}
+          >
+            {categoryCounts.all}
+          </span>
         </button>
+
+        {CATEGORIES.map((cat) => {
+          const isSelected = category === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => onCategoryChange(cat.id)}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all ${
+                isSelected
+                  ? 'border-zinc-900 bg-zinc-900 text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                  : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100/70 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: cat.accentHex }}
+              />
+              <span>{cat.label[locale]}</span>
+              <span
+                className={`font-mono text-xs ${
+                  isSelected
+                    ? 'text-zinc-300 dark:text-zinc-600'
+                    : 'text-stone-400 dark:text-zinc-500'
+                }`}
+              >
+                {categoryCounts[cat.id]}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Conditional Subcategories (shown only when a single category is active) */}

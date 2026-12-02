@@ -12,7 +12,6 @@ interface DirectoryState {
   subcategory: string | 'all';
   kind: ResourceKind | 'all';
   query: string;
-  savedOnly: boolean;
   sort: SortMode;
 }
 
@@ -37,7 +36,6 @@ function readInitialState(): DirectoryState {
       subcategory: 'all',
       kind: 'all',
       query: '',
-      savedOnly: false,
       sort: 'stars',
     };
   }
@@ -68,7 +66,6 @@ function readInitialState(): DirectoryState {
     subcategory,
     kind,
     query: params.get('q') ?? '',
-    savedOnly: params.get('saved') === '1',
     sort,
   };
 }
@@ -91,7 +88,6 @@ export function useDirectoryState() {
     if (state.subcategory !== 'all') params.set('sub', state.subcategory);
     if (state.kind !== 'all') params.set('type', state.kind);
     if (state.query.trim()) params.set('q', state.query.trim());
-    if (state.savedOnly) params.set('saved', '1');
     if (state.sort !== 'stars') params.set('sort', state.sort);
     if (state.locale === 'tr') params.set('lang', 'tr');
 
@@ -109,7 +105,6 @@ export function useDirectoryState() {
       ...prev,
       category,
       subcategory: 'all',
-      savedOnly: false,
     }));
   }, []);
 
@@ -125,10 +120,6 @@ export function useDirectoryState() {
     setState((prev) => ({ ...prev, query }));
   }, []);
 
-  const toggleSavedOnly = useCallback(() => {
-    setState((prev) => ({ ...prev, savedOnly: !prev.savedOnly }));
-  }, []);
-
   const setSort = useCallback((sort: SortMode) => {
     setState((prev) => ({ ...prev, sort }));
   }, []);
@@ -140,7 +131,6 @@ export function useDirectoryState() {
       subcategory: 'all',
       kind: 'all',
       query: '',
-      savedOnly: false,
       sort: 'stars',
     }));
   }, []);
@@ -149,8 +139,7 @@ export function useDirectoryState() {
     state.category !== 'all' ||
     state.subcategory !== 'all' ||
     state.kind !== 'all' ||
-    state.query.trim().length > 0 ||
-    state.savedOnly;
+    state.query.trim().length > 0;
 
   return {
     ...state,
@@ -160,7 +149,6 @@ export function useDirectoryState() {
     setSubcategory,
     setKind,
     setQuery,
-    toggleSavedOnly,
     setSort,
     resetFilters,
   };

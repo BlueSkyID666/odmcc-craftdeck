@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Bookmark, Github, Star } from 'lucide-react';
+import { ArrowUpRight, Github, Star } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
 import { formatStars } from '../data/tools';
 import type { Translations } from '../i18n/translations';
@@ -9,8 +9,6 @@ interface ToolCardProps {
   tool: ToolItem;
   locale: Locale;
   t: Translations;
-  isBookmarked: boolean;
-  onToggleBookmark: (id: string) => void;
   onTagClick: (tag: string) => void;
 }
 
@@ -42,14 +40,7 @@ function getHostname(url: string): string {
   }
 }
 
-export function ToolCard({
-  tool,
-  locale,
-  t,
-  isBookmarked,
-  onToggleBookmark,
-  onTagClick,
-}: ToolCardProps) {
+export function ToolCard({ tool, locale, t, onTagClick }: ToolCardProps) {
   const [faviconFailed, setFaviconFailed] = useState(false);
   const category = CATEGORY_MAP[tool.category];
   const repoSlug = getRepoSlug(tool.githubUrl);
@@ -64,7 +55,7 @@ export function ToolCard({
   return (
     <article className="group relative flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md hover:shadow-stone-900/5 dark:border-zinc-800/90 dark:bg-zinc-900/85 dark:hover:border-zinc-700 dark:hover:shadow-black/30">
       <div>
-        {/* Card header: icon + title/slug + stars & bookmark */}
+        {/* Card header: icon + title/slug + star pill */}
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50 dark:border-zinc-800 dark:bg-zinc-950">
@@ -111,38 +102,17 @@ export function ToolCard({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1">
-            <a
-              href={tool.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`${tool.stars.toLocaleString()} ${t.starsLabel}`}
-              aria-label={`${tool.name}: ${formatStars(tool.stars)} ${t.starsLabel}`}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-200/80 bg-amber-50/70 px-2 font-mono text-[11.5px] font-semibold text-amber-800 transition-colors hover:border-amber-300 hover:bg-amber-100/80 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:border-amber-800"
-            >
-              <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-              <span>{formatStars(tool.stars)}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onToggleBookmark(tool.id)}
-              aria-pressed={isBookmarked}
-              aria-label={
-                isBookmarked
-                  ? `${tool.name}: ${t.removeBookmark}`
-                  : `${tool.name}: ${t.saveBookmark}`
-              }
-              title={isBookmarked ? t.removeBookmark : t.saveBookmark}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
-                isBookmarked
-                  ? 'bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-400 dark:hover:bg-amber-950'
-                  : 'text-stone-400 hover:bg-stone-100 hover:text-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
-              }`}
-            >
-              <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
-            </button>
-          </div>
+          <a
+            href={tool.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`${tool.stars.toLocaleString()} ${t.starsLabel}`}
+            aria-label={`${tool.name}: ${formatStars(tool.stars)} ${t.starsLabel}`}
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-amber-200/80 bg-amber-50/70 px-2 font-mono text-[11.5px] font-semibold text-amber-800 transition-colors hover:border-amber-300 hover:bg-amber-100/80 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:border-amber-800"
+          >
+            <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+            <span>{formatStars(tool.stars)}</span>
+          </a>
         </div>
 
         {/* Category + Resource Kind + License badges */}
