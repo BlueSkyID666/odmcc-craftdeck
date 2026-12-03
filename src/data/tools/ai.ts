@@ -1367,4 +1367,20 @@ export const AI_TOOLS: ToolItem[] = [
     },
     tags: ['mcp', 'ableton', 'music', 'audio'],
   },
+  {
+    id: 'orkas',
+    name: 'Orkas',
+    url: 'https://orkas.ai/?source=gh_craftdeck',
+    githubUrl: 'https://github.com/Orkas-AI/Orkas',
+    stars: 7687,
+    license: 'MIT',
+    category: 'ai',
+    subcategory: 'image-automation',
+    kind: 'app',
+    description: {
+      tr: 'Proje hedeflerini yapılacak işlere dönüştüren ve uzman ajanları koordine eden yerel öncelikli masaüstü çalışma alanı. MIT lisanslı kaynak sürümü yerel model uç noktalarını destekler ve ücretli hizmet gerektirmez.',
+      en: 'Local-first desktop workspace that turns project goals into to-dos and coordinates specialist agents. The MIT-licensed source build supports local model endpoints and does not require a paid service.',
+    },
+    tags: ['multi-agent', 'local-first', 'desktop'],
+  },
 ];
